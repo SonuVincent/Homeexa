@@ -1,0 +1,107 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>
+            Provider dashboard | Homeexa
+        </title>
+        <link rel="stylesheet" href="/css/style.css">
+    </head>
+    <body>
+        <div th:replace="~{fragments :: nav}">
+        </div>
+        <main class="section">
+            <span class="eyebrow">
+                Professional workspace
+            </span>
+            <h1>
+                Provider dashboard
+            </h1>
+            <div class="alert success" th:if="${success}" th:text="${success}">
+            </div>
+            <a class="button" href="/provider/services/new">
+                + Add a service
+            </a>
+            <h2>
+                Your service listings
+            </h2>
+            <div class="service-grid">
+                <article class="service-card" th:each="s:${services}">
+                    <img class="service-photo" th:src="${s.category.imageUrl}" th:alt="${s.category.name}" loading="lazy" onerror="this.onerror=null;this.src='/images/fallback.svg'">
+                    <h3 th:text="${s.name}">
+                    </h3>
+                    <p th:text="${s.description}">
+                    </p>
+                    <b th:text="${'₹'+s.basePrice}">
+                    </b>
+                    <span class="status" th:text="${s.active?'Active':'Inactive'}">
+                    </span>
+                </article>
+            </div>
+            <h2>
+                Booking requests
+            </h2>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>
+                                Customer
+                            </th>
+                            <th>
+                                Service
+                            </th>
+                            <th>
+                                Date/time
+                            </th>
+                            <th>
+                                Address
+                            </th>
+                            <th>
+                                Status
+                            </th>
+                            <th>
+                                Update
+                            </th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="b:${bookings}">
+                            <td th:text="${b.customer.fullName}">
+                            </td>
+                            <td th:text="${b.service.name}">
+                            </td>
+                            <td th:text="${b.serviceDate+' '+b.serviceTime}">
+                            </td>
+                            <td th:text="${b.serviceAddress+' '+b.zipCode}">
+                            </td>
+                            <td th:text="${b.status}">
+                            </td>
+                            <td>
+                                <form th:if="${b.status.name()=='PENDING' or b.status.name()=='ACCEPTED'}" method="post" th:action="@{/provider/bookings/{id}/status(id=${b.id})}">
+                                    <select name="status">
+                                        <option th:if="${b.status.name()=='PENDING'}" value="ACCEPTED">
+                                            Accept
+                                        </option>
+                                        <option th:if="${b.status.name()=='PENDING'}" value="REJECTED">
+                                            Reject
+                                        </option>
+                                        <option th:if="${b.status.name()=='ACCEPTED'}" value="COMPLETED">
+                                            Complete
+                                        </option>
+                                    </select>
+                                    <button class="button small">
+                                        Update
+                                    </button>
+                                </form>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </main>
+        <div th:replace="~{fragments :: footer}">
+        </div>
+    </body>
+</html>

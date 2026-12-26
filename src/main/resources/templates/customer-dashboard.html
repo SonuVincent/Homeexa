@@ -1,0 +1,87 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>
+            My bookings | Homeexa
+        </title>
+        <link rel="stylesheet" href="/css/style.css">
+    </head>
+    <body>
+        <div th:replace="~{fragments :: nav}">
+        </div>
+        <main class="section">
+            <span class="eyebrow">
+                Customer space
+            </span>
+            <h1>
+                My bookings
+            </h1>
+            <div class="alert success" th:if="${success}" th:text="${success}">
+            </div>
+            <a class="button" href="/services">
+                + Book a service
+            </a>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>
+                                Service
+                            </th>
+                            <th>
+                                Provider
+                            </th>
+                            <th>
+                                Date
+                                &
+                                time
+                            </th>
+                            <th>
+                                Location
+                            </th>
+                            <th>
+                                Status
+                            </th>
+                            <th>
+                                Payment
+                            </th>
+                            <th>
+                                Action
+                            </th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="b:${bookings}">
+                            <td th:text="${b.service.name}">
+                            </td>
+                            <td th:text="${b.provider.fullName}">
+                            </td>
+                            <td th:text="${b.serviceDate+' '+b.serviceTime}">
+                            </td>
+                            <td th:text="${b.zipCode}">
+                            </td>
+                            <td>
+                                <span class="status" th:text="${b.status}">
+                                </span>
+                            </td>
+                            <td th:text="${b.paymentMethod}">
+                            </td>
+                            <td>
+                                <a th:if="${b.status.name()=='COMPLETED'}" th:href="@{/customer/review/{id}(id=${b.id})}">
+                                    Review
+                                </a>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+                <p class="empty" th:if="${#lists.isEmpty(bookings)}">
+                    You haven't booked a service yet.
+                </p>
+            </div>
+        </main>
+        <div th:replace="~{fragments :: footer}">
+        </div>
+    </body>
+</html>

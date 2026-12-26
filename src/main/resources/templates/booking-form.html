@@ -1,0 +1,74 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>
+            Book service | Homeexa
+        </title>
+        <link rel="stylesheet" href="/css/style.css">
+    </head>
+    <body>
+        <div th:replace="~{fragments :: nav}">
+        </div>
+        <main class="auth-wrap">
+            <form class="form-card" method="post" th:action="@{/bookings/create}">
+                <span class="eyebrow">
+                    Schedule a visit
+                </span>
+                <h1>
+                    Book
+                    <span th:text="${service.name}">
+                    </span>
+                </h1>
+                <input type="hidden" name="serviceId" th:value="${service.id}">
+                <div class="form-grid">
+                    <label>
+                        Date
+                        <input type="date" name="serviceDate" required>
+                    </label>
+                    <label>
+                        Time
+                        <input type="time" name="serviceTime" required>
+                    </label>
+                    <label class="wide">
+                        Service address
+                        <input name="serviceAddress" required placeholder="House number, street, area">
+                    </label>
+                    <label>
+                        ZIP / PIN code
+                        <input name="zipCode" required>
+                    </label>
+                    <label>
+                        Payment method
+                        <select name="paymentMethod">
+                            <option value="CASH_ON_DELIVERY">
+                                Cash on service completion
+                            </option>
+                            <option value="ONLINE">
+                                Online payment (gateway setup required)
+                            </option>
+                        </select>
+                    </label>
+                    <label class="wide">
+                        Additional notes
+                        <textarea name="customerNote" rows="3" placeholder="Describe the issue or special instructions">
+                        </textarea>
+                    </label>
+                </div>
+                <p class="muted">
+                    Estimated base price:
+                    <b th:text="${'₹'+service.basePrice}">
+                    </b>
+                    . Final amount may be confirmed by the provider.
+                </p>
+                <button class="button full">
+                    Confirm booking request
+                </button>
+            </form>
+        </main>
+        <div th:replace="~{fragments :: footer}">
+        </div>
+        <script src="/js/app.js"></script>
+</body>
+</html>

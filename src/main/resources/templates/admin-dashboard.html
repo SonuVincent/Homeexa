@@ -1,0 +1,192 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>
+            Admin | Homeexa
+        </title>
+        <link rel="stylesheet" href="/css/style.css">
+    </head>
+    <body>
+        <div th:replace="~{fragments :: nav}">
+        </div>
+        <main class="section">
+            <span class="eyebrow">
+                Platform control center
+            </span>
+            <h1>
+                Admin dashboard
+            </h1>
+            <div class="stats">
+                <div>
+                    <small>
+                        Customers
+                    </small>
+                    <b th:text="${customers}">
+                    </b>
+                </div>
+                <div>
+                    <small>
+                        Providers
+                    </small>
+                    <b th:text="${providers}">
+                    </b>
+                </div>
+                <div>
+                    <small>
+                        Services
+                    </small>
+                    <b th:text="${serviceCount}">
+                    </b>
+                </div>
+                <div>
+                    <small>
+                        Bookings
+                    </small>
+                    <b th:text="${bookingCount}">
+                    </b>
+                </div>
+                <div>
+                    <small>
+                        Pending
+                    </small>
+                    <b th:text="${pendingCount}">
+                    </b>
+                </div>
+            </div>
+            <h2>
+                Customers
+                &
+                providers
+            </h2>
+            <div class="table-wrap">
+                <table>
+                    <tr>
+                        <th>
+                            Name
+                        </th>
+                        <th>
+                            Email
+                        </th>
+                        <th>
+                            Role
+                        </th>
+                        <th>
+                            City
+                        </th>
+                        <th>
+                            Enabled
+                        </th>
+                    </tr>
+                    <tr th:each="u:${users}">
+                        <td th:text="${u.fullName}">
+                        </td>
+                        <td th:text="${u.email}">
+                        </td>
+                        <td th:text="${u.role}">
+                        </td>
+                        <td th:text="${u.city}">
+                        </td>
+                        <td th:text="${u.enabled}">
+                        </td>
+                    </tr>
+                </table>
+            </div>
+            <h2>
+                Service listings
+            </h2>
+            <div class="table-wrap">
+                <table>
+                    <tr>
+                        <th>
+                            Service
+                        </th>
+                        <th>
+                            Provider
+                        </th>
+                        <th>
+                            Category
+                        </th>
+                        <th>
+                            Price
+                        </th>
+                        <th>
+                            State
+                        </th>
+                        <th>
+                            Action
+                        </th>
+                    </tr>
+                    <tr th:each="s:${services}">
+                        <td th:text="${s.name}">
+                        </td>
+                        <td th:text="${s.provider.fullName}">
+                        </td>
+                        <td th:text="${s.category.name}">
+                        </td>
+                        <td th:text="${s.basePrice}">
+                        </td>
+                        <td th:text="${s.active?'Active':'Inactive'}">
+                        </td>
+                        <td>
+                            <form method="post" th:action="@{/admin/services/{id}/toggle(id=${s.id})}">
+                                <button class="button small">
+                                    Toggle
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
+                </table>
+            </div>
+            <h2>
+                All bookings
+            </h2>
+            <div class="table-wrap">
+                <table>
+                    <tr>
+                        <th>
+                            ID
+                        </th>
+                        <th>
+                            Customer
+                        </th>
+                        <th>
+                            Service
+                        </th>
+                        <th>
+                            Provider
+                        </th>
+                        <th>
+                            Date
+                        </th>
+                        <th>
+                            Status
+                        </th>
+                        <th>
+                            Payment
+                        </th>
+                    </tr>
+                    <tr th:each="b:${bookings}">
+                        <td th:text="${b.id}">
+                        </td>
+                        <td th:text="${b.customer.fullName}">
+                        </td>
+                        <td th:text="${b.service.name}">
+                        </td>
+                        <td th:text="${b.provider.fullName}">
+                        </td>
+                        <td th:text="${b.serviceDate}">
+                        </td>
+                        <td th:text="${b.status}">
+                        </td>
+                        <td th:text="${b.paymentStatus}">
+                        </td>
+                    </tr>
+                </table>
+            </div>
+        </main>
+        <div th:replace="~{fragments :: footer}">
+        </div>
+    </body>
+</html>

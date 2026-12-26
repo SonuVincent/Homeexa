@@ -1,0 +1,53 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>
+            Review | Homeexa
+        </title>
+        <link rel="stylesheet" href="/css/style.css">
+    </head>
+    <body>
+        <div th:replace="~{fragments :: nav}">
+        </div>
+        <main class="auth-wrap">
+            <form class="form-card" method="post" th:action="@{/customer/review}">
+                <h1>
+                    Rate your service
+                </h1>
+                <input type="hidden" name="bookingId" th:value="${booking.id}">
+                <label>
+                    Rating
+                    <select name="rating" required>
+                        <option value="5">
+                            ★★★★★ - Excellent
+                        </option>
+                        <option value="4">
+                            ★★★★ - Very good
+                        </option>
+                        <option value="3">
+                            ★★★ - Good
+                        </option>
+                        <option value="2">
+                            ★★ - Fair
+                        </option>
+                        <option value="1">
+                            ★ - Poor
+                        </option>
+                    </select>
+                </label>
+                <label>
+                    Your feedback
+                    <textarea name="comment" rows="4" placeholder="Tell us about your experience">
+                    </textarea>
+                </label>
+                <button class="button full">
+                    Submit review
+                </button>
+            </form>
+        </main>
+        <div th:replace="~{fragments :: footer}">
+        </div>
+    </body>
+</html>

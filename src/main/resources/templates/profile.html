@@ -1,0 +1,53 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>
+            My profile | Homeexa
+        </title>
+        <link rel="stylesheet" href="/css/style.css">
+    </head>
+    <body>
+        <div th:replace="~{fragments :: nav}">
+        </div>
+        <main class="auth-wrap">
+            <form class="form-card" method="post" th:action="@{/customer/profile}" th:object="${user}">
+                <h1>
+                    My profile
+                </h1>
+                <div class="alert success" th:if="${success}" th:text="${success}">
+                </div>
+                <label>
+                    Full name
+                    <input th:field="*{fullName}">
+                </label>
+                <label>
+                    Email
+                    <input th:field="*{email}" readonly>
+                </label>
+                <label>
+                    Phone
+                    <input th:field="*{phone}">
+                </label>
+                <label>
+                    Address
+                    <input th:field="*{address}">
+                </label>
+                <label>
+                    City
+                    <input th:field="*{city}">
+                </label>
+                <label>
+                    ZIP / PIN code
+                    <input th:field="*{zipCode}">
+                </label>
+                <button class="button full">
+                    Save changes
+                </button>
+            </form>
+        </main>
+        <div th:replace="~{fragments :: footer}">
+        </div>
+    </body>
+</html>

@@ -1,0 +1,63 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>
+            Explore services | Homeexa
+        </title>
+        <link rel="stylesheet" href="/css/style.css">
+    </head>
+    <body>
+        <div th:replace="~{fragments :: nav}">
+        </div>
+        <main class="section">
+            <span class="eyebrow">
+                Find your professional
+            </span>
+            <h1>
+                Explore home services
+            </h1>
+            <form action="/services" class="filterbar">
+                <input name="q" th:value="${q}" placeholder="Search services">
+                <input name="zip" th:value="${zip}" placeholder="ZIP / PIN code">
+                <select name="category">
+                    <option value="">
+                        All categories
+                    </option>
+                    <option th:each="c:${categories}" th:value="${c.id}" th:selected="${c.id == selectedCategory}" th:text="${c.name}">
+                    </option>
+                </select>
+                <button class="button">
+                    Search
+                </button>
+            </form>
+            <div class="service-grid">
+                <article class="service-card" th:each="s:${services}">
+                    <img class="service-photo" th:src="${s.category.imageUrl}" th:alt="${s.category.name}" loading="lazy" onerror="this.onerror=null;this.src='/images/fallback.svg'">
+                    <div class="service-icon" th:text="${s.category.icon}">
+                        🔧
+                    </div>
+                    <h3 th:text="${s.name}">
+                    </h3>
+                    <p th:text="${s.description}">
+                    </p>
+                    <div class="muted" th:text="${'Provider: '+s.provider.fullName}">
+                    </div>
+                    <div class="service-bottom">
+                        <b th:text="${'₹'+s.basePrice}">
+                        </b>
+                        <a th:href="@{/services/{id}(id=${s.id})}">
+                            Details →
+                        </a>
+                    </div>
+                </article>
+            </div>
+            <p class="empty" th:if="${#lists.isEmpty(services)}">
+                No matching services found. Try another search or PIN code.
+            </p>
+        </main>
+        <div th:replace="~{fragments :: footer}">
+        </div>
+    </body>
+</html>

@@ -1,0 +1,38 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title th:text="${service.name}+' | Homeexa'">
+        </title>
+        <link rel="stylesheet" href="/css/style.css">
+    </head>
+    <body>
+        <div th:replace="~{fragments :: nav}">
+        </div>
+        <main class="auth-wrap">
+            <article class="form-card">
+                <img class="service-photo" th:src="${service.category.imageUrl}" th:alt="${service.category.name}" onerror="this.onerror=null;this.src='/images/fallback.svg'">
+                <div class="service-icon large" th:text="${service.category.icon}">
+                </div>
+                <span class="eyebrow" th:text="${service.category.name}">
+                </span>
+                <h1 th:text="${service.name}">
+                </h1>
+                <p th:text="${service.description}">
+                </p>
+                <h2 th:text="${'₹'+service.basePrice}">
+                </h2>
+                <p class="muted" th:text="${'Service provider: '+service.provider.fullName}">
+                </p>
+                <p class="muted" th:text="${'Available PIN codes: '+(service.serviceZipCodes==null or service.serviceZipCodes.isBlank()?'Contact provider':service.serviceZipCodes)}">
+                </p>
+                <a class="button" th:href="@{/bookings/new/{id}(id=${service.id})}">
+                    Book this service
+                </a>
+            </article>
+        </main>
+        <div th:replace="~{fragments :: footer}">
+        </div>
+    </body>
+</html>

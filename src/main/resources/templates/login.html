@@ -1,0 +1,49 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>
+            Login | Homeexa
+        </title>
+        <link rel="stylesheet" href="/css/style.css">
+    </head>
+    <body>
+        <div th:replace="~{fragments :: nav}">
+        </div>
+        <main class="auth-wrap">
+            <form class="form-card" method="post" th:action="@{/login}">
+                <span class="eyebrow">
+                    Welcome back
+                </span>
+                <h1>
+                    Sign in to Homeexa
+                </h1>
+                <div class="alert" th:if="${param.error}">
+                    Invalid email or password.
+                </div>
+                <div class="alert success" th:if="${success}" th:text="${success}">
+                </div>
+                <label>
+                    Email address
+                    <input type="email" name="username" required>
+                </label>
+                <label>
+                    Password
+                    <input type="password" name="password" required>
+                </label>
+                <button class="button full">
+                    Sign in
+                </button>
+                <p class="muted">
+                    New to Homeexa?
+                    <a href="/register">
+                        Create an account
+                    </a>
+                </p>
+            </form>
+        </main>
+        <div th:replace="~{fragments :: footer}">
+        </div>
+    </body>
+</html>

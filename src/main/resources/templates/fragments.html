@@ -1,0 +1,47 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+    <body>
+        <header th:fragment="nav" class="topbar">
+            <a class="brand" href="/">
+                Homeexa
+                <span>
+                    .
+                </span>
+                <small>
+                    Your Trusted Home Service Partner
+                </small>
+            </a>
+            <nav>
+                <a href="/services">
+                    Explore services
+                </a>
+                <a sec:authorize="hasRole('CUSTOMER')" href="/customer/dashboard">
+                    My bookings
+                </a>
+                <a sec:authorize="hasRole('PROVIDER')" href="/provider/dashboard">
+                    Provider
+                </a>
+                <a sec:authorize="hasRole('ADMIN')" href="/admin/dashboard">
+                    Admin
+                </a>
+                <a sec:authorize="hasRole('CUSTOMER')" href="/customer/profile">
+                    Profile
+                </a>
+                <a sec:authorize="isAnonymous()" href="/login">
+                    Login
+                </a>
+                <a sec:authorize="isAnonymous()" class="nav-cta" href="/register">
+                    Get started
+                </a>
+                <form sec:authorize="isAuthenticated()" th:action="@{/logout}" method="post">
+                    <button class="button small">
+                        Sign out
+                    </button>
+                </form>
+            </nav>
+        </header>
+        <footer th:fragment="footer" class="footer">
+            © 2026 Homeexa · Your Trusted Home Service Partner
+        </footer>
+    </body>
+</html>

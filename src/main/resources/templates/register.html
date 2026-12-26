@@ -1,0 +1,81 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>
+            Register | Homeexa
+        </title>
+        <link rel="stylesheet" href="/css/style.css">
+    </head>
+    <body>
+        <div th:replace="~{fragments :: nav}">
+        </div>
+        <main class="auth-wrap">
+            <form class="form-card" method="post" th:action="@{/register}" th:object="${user}">
+                <span class="eyebrow">
+                    Join Homeexa
+                </span>
+                <h1>
+                    Create your account
+                </h1>
+                <div class="form-grid">
+                    <label>
+                        Full name
+                        <input th:field="*{fullName}" required>
+                        <small class="error" th:errors="*{fullName}"></small>
+                    </label>
+                    <label>
+                        Email
+                        <input type="email" th:field="*{email}" required>
+                        <small class="error" th:errors="*{email}">
+                        </small>
+                    </label>
+                    <label>
+                        Password
+                        <input type="password" name="password" minlength="8" required>
+                        <small class="error" th:errors="*{password}"></small>
+                    </label>
+                    <label>
+                        Phone
+                        <input th:field="*{phone}">
+                    </label>
+                    <label class="wide">
+                        Address
+                        <input th:field="*{address}">
+                    </label>
+                    <label>
+                        City
+                        <input th:field="*{city}">
+                    </label>
+                    <label>
+                        ZIP / PIN code
+                        <input th:field="*{zipCode}">
+                    </label>
+                    <label class="wide">
+                        Register as
+                        <select name="accountType">
+                            <option value="CUSTOMER">
+                                Customer
+                            </option>
+                            <option value="PROVIDER">
+                                Service provider
+                            </option>
+                        </select>
+                    </label>
+                </div>
+                <button class="button full">
+                    Create account
+                </button>
+                <p class="muted">
+                    Already registered?
+                    <a href="/login">
+                        Sign in
+                    </a>
+                </p>
+            </form>
+        </main>
+        <div th:replace="~{fragments :: footer}">
+        </div>
+    </body>
+</html>

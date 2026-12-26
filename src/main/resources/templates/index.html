@@ -1,0 +1,150 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>
+            Homeexa | Home services made simple
+        </title>
+        <link rel="stylesheet" href="/css/style.css">
+    </head>
+    <body>
+        <div th:replace="~{fragments :: nav}">
+        </div>
+        <main>
+            <section class="hero">
+                <div>
+                    <span class="eyebrow">
+                        A better way to care for your home
+                    </span>
+                    <h1>
+                        Home care, made
+                        <em>
+                            simple.
+                        </em>
+                    </h1>
+                    <p>
+                        Find local professionals for the jobs that make your house feel like home.
+                    </p>
+                    <form action="/services" class="searchbar">
+                        <input name="q" placeholder="What service do you need? e.g. plumbing">
+                        <input name="zip" placeholder="ZIP / PIN code">
+                        <button>
+                            Find a professional →
+                        </button>
+                    </form>
+                    <div class="trustline">
+                        ✓ Easy booking　 ✓ Local professionals　 ✓ Support when you need it
+                    </div>
+                </div>
+                <div class="hero-art">
+                    <img class="hero-photo" src="https://images.unsplash.com/photo-1581578731548-c64695cc6952?w=1000&amp;q=85&amp;fit=crop" alt="Home service professional at work" onerror="this.onerror=null;this.src='/images/fallback.svg'">
+                    <div class="art-card">
+                        <div class="art-icon">
+                            🏡
+                        </div>
+                        <b>
+                            Your home, in good hands.
+                        </b>
+                        <p>
+                            One place for all your home needs.
+                        </p>
+                        <div class="art-check">
+                            ✓ Browse service listings
+                        </div>
+                        <div class="art-check">
+                            ✓ Convenient time slots
+                        </div>
+                        <div class="art-check">
+                            ✓ Transparent pricing
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <section class="section">
+                <div class="section-head">
+                    <div>
+                        <span class="eyebrow">
+                            Explore Homeexa
+                        </span>
+                        <h2>
+                            Services for every corner
+                        </h2>
+                    </div>
+                    <a href="/services">
+                        View all services →
+                    </a>
+                </div>
+                <div class="category-grid">
+                    <a class="category" th:each="c : ${categories}" th:href="@{/services(category=${c.id})}">
+                        <img class="category-photo" th:src="${c.imageUrl}" th:alt="${c.name}" loading="lazy" onerror="this.onerror=null;this.src='/images/fallback.svg'">
+                        <span class="category-icon" th:text="${c.icon}">
+                            ⚡
+                        </span>
+                        <b th:text="${c.name}">
+                            Electrical
+                        </b>
+                        <small th:text="${c.description}">
+                            Description
+                        </small>
+                    </a>
+                </div>
+            </section>
+            <section class="section soft">
+                <div class="section-head">
+                    <div>
+                        <span class="eyebrow">
+                            Available professionals
+                        </span>
+                        <h2>
+                            Popular services
+                        </h2>
+                    </div>
+                    <a href="/services">
+                        Browse all →
+                    </a>
+                </div>
+                <div class="service-grid">
+                    <article class="service-card" th:each="s : ${services}">
+                        <img class="service-photo" th:src="${s.category.imageUrl}" th:alt="${s.category.name}" loading="lazy" onerror="this.onerror=null;this.src='/images/fallback.svg'">
+                        <div class="service-icon" th:text="${s.category.icon}">
+                            🔧
+                        </div>
+                        <h3 th:text="${s.name}">
+                            Service
+                        </h3>
+                        <p th:text="${s.description}">
+                            Description
+                        </p>
+                        <div class="service-bottom">
+                            <b th:text="${'₹' + s.basePrice}">
+                                ₹500
+                            </b>
+                            <a th:href="@{/services/{id}(id=${s.id})}">
+                                View details →
+                            </a>
+                        </div>
+                    </article>
+                    <p th:if="${#lists.isEmpty(services)}" class="empty">
+                        New providers are joining soon. Please check back shortly.
+                    </p>
+                </div>
+            </section>
+            <section class="cta">
+                <h2>
+                    Are you a home service professional?
+                </h2>
+                <p>
+                    Grow your business and connect with customers in your service area.
+                </p>
+                <a class="button light" href="/register">
+                    Join as a provider
+                </a>
+            </section>
+        </main>
+        <div th:replace="~{fragments :: footer}">
+        </div>
+        <script src="/js/app.js">
+        </script>
+    </body>
+</html>
